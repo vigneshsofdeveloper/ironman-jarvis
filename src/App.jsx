@@ -13,6 +13,13 @@ import { recognizeJarvisCommand, getJarvisResponse } from "./jarvisCommands";
 import "./App.css";
 
 // ========================================
+// MODEL URL - GITHUB LFS
+// ========================================
+
+const MODEL_URL =
+  "https://media.githubusercontent.com/media/vigneshsofdeveloper/ironman-jarvis/main/public/models/ironman.glb";
+
+// ========================================
 // REPULSOR ENERGY EFFECT
 // ========================================
 
@@ -239,7 +246,7 @@ function ArmorModeEffect({ active }) {
 // ========================================
 
 function IronMan({ isPoweredOn, isRepulsorOn, isFlying, isArmorModeOn }) {
-  const { scene } = useGLTF("/models/ironman.glb");
+  const { scene } = useGLTF(MODEL_URL);
 
   const flightGroup = useRef();
 
@@ -1011,9 +1018,9 @@ function App() {
 }
 
 // ========================================
-// PRELOAD MODEL
+// PRELOAD MODEL - GITHUB LFS
 // ========================================
 
-useGLTF.preload("/models/ironman.glb");
+useGLTF.preload(MODEL_URL);
 
 export default App;
